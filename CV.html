@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Junior System Analyst</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #142d4e;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav h2 {
+            color: white;
+            font-size: 22px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav ul li a:hover {
+            color: #7db8f0;
+        }
+
+        /* HOME */
+        .home {
+            background: #e5edf7;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 65px 10%;
+            gap: 35px;
+        }
+
+        .home-text {
+            max-width: 550px;
+        }
+
+        .home-text h3 {
+            color: #376b9d;
+            margin-bottom: 12px;
+        }
+
+        .home-text h1 {
+            font-size: 42px;
+            color: #142d4e;
+            margin-bottom: 15px;
+        }
+
+        .home-text p {
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .home img {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 7px solid white;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1c4775;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #326ba4;
+        }
+
+        /* GENERAL SECTION */
+        section {
+            padding: 65px 10%;
+        }
+
+        .title {
+            text-align: center;
+            color: #142d4e;
+            font-size: 28px;
+            margin-bottom: 35px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        /* EDUCATION */
+        .education {
+            background: #f4f7fb;
+        }
+
+        .edu-card {
+            background: white;
+            max-width: 750px;
+            margin: auto;
+            padding: 25px;
+            border-left: 5px solid #1c4775;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .edu-card h3 {
+            color: #142d4e;
+            margin-bottom: 10px;
+        }
+
+        .edu-card p {
+            line-height: 1.8;
+        }
+
+        .gpa {
+            color: #1c4775;
+            font-weight: bold;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: white;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #edf3fa;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 8px;
+            border-bottom: 4px solid #1c4775;
+        }
+
+        .skill-card h3 {
+            color: #142d4e;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* PROJECTS */
+        .projects {
+            background: #e5edf7;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .project-card h3 {
+            color: #1c4775;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dceafa;
+            color: #1c4775;
+            padding: 6px 10px;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        /* DOCUMENTS */
+        .documents {
+            background: white;
+        }
+
+        .document-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .document-card {
+            background: #edf3fa;
+            padding: 30px;
+            text-align: center;
+            border-radius: 9px;
+        }
+
+        .document-card h3 {
+            color: #142d4e;
+            margin-bottom: 12px;
+        }
+
+        .document-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #142d4e;
+            color: white;
+            text-align: center;
+        }
+
+        .contact .title {
+            color: white;
+        }
+
+        .contact p {
+            line-height: 2;
+        }
+
+        footer {
+            background: #0c2039;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .home-text h1 {
+                font-size: 30px;
+            }
+
+            .skill-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-container,
+            .document-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .skill-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <h2>MyPortfolio.</h2>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#documents">Documents</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<div class="home" id="home">
+
+    <div class="home-text">
+        <h3>HELLO, WELCOME TO MY PORTFOLIO</h3>
+
+        <h1>Aliza Maharani</h1>
+
+        <p>
+            Information Systems Student | Aspiring Junior System Analyst
+        </p>
+
+        <p>
+            I am passionate about information technology,
+            system analysis, database management, and web development.
+            Welcome to my personal portfolio website.
+        </p>
+
+        <a href="#about" class="btn">About Me</a>
+    </div>
+
+    <img src="c:\Users\Asus\Downloads\1000617780-removebg-preview.jpeg" alt="My Profile Photo">
+
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2 class="title">About Me</h2>
+
+    <p>
+        I am an Information Systems student with an interest
+        in information technology and business processes.
+        I have basic knowledge of programming, database design,
+        system analysis, and web development.
+
+        I enjoy learning new technologies, solving problems,
+        and developing digital solutions. My goal is to build
+        a professional career as a Junior System Analyst.
+    </p>
+
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+
+    <h2 class="title">Education</h2>
+
+    <div class="edu-card">
+        <h3>UNIVERSITY MUHAMMADIYAH SUMATRA UTARA</h3>
+
+        <p>Aliza Maharani,S.Kom.</p>
+
+        <p>Academic Year:2026 - Present</p>
+
+        <p class="gpa">GPA: 37.5 / 4.00</p>
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+
+    <h2 class="title">My Skills</h2>
+
+    <div class="skill-container">
+
+        <div class="skill-card">
+            <h3>HTML & CSS</h3>
+            <p>Creating and designing simple websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Python</h3>
+            <p>Basic programming and logical operations.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>MySQL</h3>
+            <p>Database management and data organization.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>System Analysis</h3>
+            <p>Analyzing system requirements and processes.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Communication</h3>
+            <p>Teamwork, collaboration, and problem solving.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+
+    <h2 class="title">My Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                Developed a personal website using HTML and CSS
+                to display professional information, education,
+                skills, and academic projects.
+            </p>
+
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+        </div>
+
+        <div class="project-card">
+            <h3>Database Design Project</h3>
+
+            <p>
+                Designed database tables and relationships
+                to organize information efficiently.
+            </p>
+
+            <span class="tag">MySQL</span>
+            <span class="tag">Database</span>
+        </div>
+
+        <div class="project-card">
+            <h3>Academic Information System</h3>
+
+            <p>
+                Created an Entity Relationship Diagram (ERD)
+                involving students, lecturers, courses,
+                and academic grades.
+            </p>
+
+            <span class="tag">ERD</span>
+            <span class="tag">System Analysis</span>
+        </div>
+
+        <div class="project-card">
+            <h3>Python Programming Project</h3>
+
+            <p>
+                Developed a simple Python program using
+                basic programming concepts and logical operations.
+            </p>
+
+            <span class="tag">Python</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DOCUMENTS -->
+<section class="documents" id="documents">
+
+    <h2 class="title">My Documents</h2>
+
+    <div class="document-container">
+
+        <div class="document-card">
+            <h3>Curriculum Vitae</h3>
+
+            <p>
+                View or download my complete CV,
+                including education, skills, and projects.
+            </p>
+
+            <a href="c:\Users\Asus\Downloads\CV_ALIZA MAHARANI.pdf" class="btn" download>
+                Download CV
+            </a>
+        </div>
+
+        <div class="document-card">
+            <h3>Application Letter</h3>
+
+            <p>
+                Read my formal application letter
+                for the Junior System Analyst position.
+            </p>
+
+            <a href="c:\Users\Asus\Downloads\Application_letter.pdf" class="btn" download>
+                Download Application Letter
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+
+    <h2 class="title">Contact Me</h2>
+
+    <p>Email: alizamaharani734@gmail.com</p>
+    <p>Phone: 0852 – 9869 – 0398 </p>
+    <p>Location: Medan, Indonesia</p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Aliza Maharani| Personal Portfolio Website</p>
+    <p>Information Systems Student</p>
+</footer>
+
+</body>
+</html>
